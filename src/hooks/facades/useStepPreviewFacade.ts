@@ -160,7 +160,7 @@ export function useStepPreviewFacade() {
       hiddenDetails: updated,
     };
     setActiveCvData(newCvData);
-    const serialized = serializeCvDataToMarkdown(newCvData, (newCvData.language || 'es') as any);
+    const serialized = serializeCvDataToMarkdown(newCvData, newCvData.language || 'es');
     setCvMarkdown(serialized);
   }, [parsedCv, setActiveCvData, setCvMarkdown]);
 
@@ -175,7 +175,7 @@ export function useStepPreviewFacade() {
       hiddenSections: updated,
     };
     setActiveCvData(newCvData);
-    const serialized = serializeCvDataToMarkdown(newCvData, (newCvData.language || 'es') as any);
+    const serialized = serializeCvDataToMarkdown(newCvData, newCvData.language || 'es');
     setCvMarkdown(serialized);
   }, [parsedCv, setActiveCvData, setCvMarkdown]);
 
@@ -190,7 +190,7 @@ export function useStepPreviewFacade() {
       newCvData.hiddenDetails = newCvData.hiddenDetails.filter((k) => k !== field);
     }
     setActiveCvData(newCvData);
-    const serialized = serializeCvDataToMarkdown(newCvData, (newCvData.language || 'es') as any);
+    const serialized = serializeCvDataToMarkdown(newCvData, newCvData.language || 'es');
     setCvMarkdown(serialized);
     syncTransversalPersonalDetail(field, trimmed || undefined);
   }, [parsedCv, setActiveCvData, setCvMarkdown, syncTransversalPersonalDetail]);

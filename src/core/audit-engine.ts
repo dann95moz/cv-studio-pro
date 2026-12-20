@@ -144,7 +144,7 @@ export function auditCvContent(
   let skillsScore = 9.0;
   const skillsGaps: string[] = [];
   const skillsActions: string[] = [];
-  let skillsComment = 'Structured, high-density competencies organized into scannable thematic categories.';
+  const skillsComment = 'Structured, high-density competencies organized into scannable thematic categories.';
 
   const skillGroups = cvData.skillGroups || [];
   if (skillGroups.length === 0) {
@@ -208,7 +208,7 @@ export function auditCvContent(
   let eduScore = 8.5;
   const eduGaps: string[] = [];
   const eduActions: string[] = [];
-  let eduComment = 'Formal education contextualized with relevant credentials and professional certifications.';
+  const eduComment = 'Formal education contextualized with relevant credentials and professional certifications.';
 
   const eduItems = cvData.education || [];
   if (eduItems.length === 0) {
@@ -231,7 +231,7 @@ export function auditCvContent(
   });
 
   // 6. Languages
-  let langScore = 9.0;
+  const langScore = 9.0;
   const langComment = 'Standardized CEFR proficiency levels (Native, Advanced / Fluent, Professional Working).';
   const langActions = ['To reach 10/10, back language proficiencies with official test standards or international work experience.'];
 
@@ -245,7 +245,7 @@ export function auditCvContent(
   });
 
   // 7. Overall ATS Legibility & Page Density
-  let structScore = 9.0;
+  const structScore = 9.0;
   const structComment = 'Clean visual hierarchy, optimal typographical density for standard page limits, and 100% ATS parseability.';
   const structActions = ['Maintain single or two-page discipline with consistent margins and bullet lengths for maximum recruiter readability.'];
 

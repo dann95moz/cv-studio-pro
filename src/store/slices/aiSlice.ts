@@ -1,6 +1,7 @@
 import { StateCreator } from 'zustand';
 import { ResumeStore, AiSlice } from '../types';
 import { AIProviderSettings, GeneratedCvVersion, CVData } from '../../types/cv';
+import { toSupportedLanguage } from '../../constants/languages';
 import { tailorResume, buildPrompts, extractCvAndGap } from '../../core/ai-service';
 import {
   extractCandidateName,
@@ -301,7 +302,7 @@ export const createAiSlice: StateCreator<ResumeStore, [], [], AiSlice> = (set, g
           v.pageBudget === pageBudget
       );
 
-      const detectedLang = response.detectedLanguage || 'es';
+      const detectedLang = toSupportedLanguage(response.detectedLanguage);
       let nextSavedVersions = savedVersions;
       let targetVersionId = existingDuplicate?.id;
 

@@ -7,6 +7,7 @@
 
 import { ThemeId, PaletteId, ProfilePhotoConfig } from './theme';
 import { CVData } from './cv';
+import type { SupportedLanguage } from '../constants/languages';
 
 export type WizardStep = 
   | 'profile' 
@@ -40,7 +41,7 @@ export interface StepMeta {
 }
 
 export interface CvTranslationVariant {
-  language: string; // 'en' | 'es' | 'de' | 'fr' | 'it'
+  language: SupportedLanguage;
   languageLabel: string;
   cvMarkdown: string;
   cvData?: CVData;

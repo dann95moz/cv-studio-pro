@@ -144,6 +144,10 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          const localeMatch = id.match(/\/src\/i18n\/locales\/([a-z]{2})\//);
+          if (localeMatch && localeMatch[1] !== 'en') {
+            return `locale-${localeMatch[1]}`;
+          }
           if (id.includes('node_modules')) {
             if (id.includes('@mui') || id.includes('@emotion')) {
               return 'vendor-mui';

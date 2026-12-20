@@ -42,7 +42,7 @@ export function serializeCvDataToMarkdown(data: CVData, language?: SupportedLang
   if (data.contacts && data.contacts.length > 0) {
     const contactStrings = data.contacts.map(c => {
       let url = c.url?.trim();
-      let label = (c.label || '').replace(/[\[\]]/g, '').trim();
+      const label = (c.label || '').replace(/[\[\]]/g, '').trim();
 
       // Auto-derive url if missing for link types
       if (!url) {
@@ -203,13 +203,13 @@ export function serializeCvDataToMarkdown(data: CVData, language?: SupportedLang
     parts.push(`## ${getSectionTitle('education')}`);
     if (data.education) {
       for (const edu of data.education) {
-        let cleanEdu = edu.replace(/^(?:[-•]\s*|\*\s+)/, '').trim();
+        const cleanEdu = edu.replace(/^(?:[-•]\s*|\*\s+)/, '').trim();
         parts.push(`- ${cleanEdu}`);
       }
     }
     if (data.certifications) {
       for (const cert of data.certifications) {
-        let cleanCert = cert.replace(/^(?:[-•]\s*|\*\s+)/, '').trim();
+        const cleanCert = cert.replace(/^(?:[-•]\s*|\*\s+)/, '').trim();
         parts.push(`- ${cleanCert}`);
       }
     }
@@ -220,7 +220,7 @@ export function serializeCvDataToMarkdown(data: CVData, language?: SupportedLang
     parts.push('\n---\n');
     parts.push(`## ${getSectionTitle('languages')}`);
     for (const lang of data.languages) {
-      let cleanLang = lang.replace(/^(?:[-•]\s*|\*\s+)/, '').trim();
+      const cleanLang = lang.replace(/^(?:[-•]\s*|\*\s+)/, '').trim();
       parts.push(`- ${cleanLang}`);
     }
   }
@@ -237,7 +237,7 @@ export function serializeCvDataToMarkdown(data: CVData, language?: SupportedLang
         const cleanTitle = custom.title.replace(/^[\p{Emoji}\p{Extended_Pictographic}\s*#_\-–—|•·:]+/u, '').trim();
         parts.push(`## ${cleanTitle.toUpperCase()}`);
         for (const item of custom.items) {
-          let cleanItem = item.replace(/^(?:[-•]\s*|\*\s+)/, '');
+          const cleanItem = item.replace(/^(?:[-•]\s*|\*\s+)/, '');
           if (cleanItem.trim()) {
             parts.push(`- ${cleanItem}`);
           }

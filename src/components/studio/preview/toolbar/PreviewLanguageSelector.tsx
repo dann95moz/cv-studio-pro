@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import type { SupportedLanguage } from '../../../../constants/languages';
 import {
   Box,
   Button,
@@ -24,10 +25,10 @@ import { useTranslation } from 'react-i18next';
 import { CvTranslationVariant } from '../../../../types';
 
 export interface PreviewLanguageSelectorProps {
-  activeLanguage?: string;
-  baseLanguage?: string;
+  activeLanguage?: SupportedLanguage;
+  baseLanguage?: SupportedLanguage;
   translations?: Record<string, CvTranslationVariant>;
-  onLanguageChange: (lang: string) => void;
+  onLanguageChange: (lang: SupportedLanguage) => void;
   onOpenTranslateModal?: () => void;
   isLanguageOutdated?: boolean;
   outdatedSectionsCount?: number;

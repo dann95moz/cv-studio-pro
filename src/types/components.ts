@@ -6,6 +6,7 @@
  */
 
 import React from 'react';
+import type { SupportedLanguage } from '../constants/languages';
 import {
   CVData,
   ContactItem,
@@ -287,10 +288,10 @@ export interface StepPreviewToolbarProps {
   onAutoFit?: () => void;
   onTrackApplication?: () => void;
   isTracked?: boolean;
-  activeLanguage?: string;
-  baseLanguage?: string;
+  activeLanguage?: SupportedLanguage;
+  baseLanguage?: SupportedLanguage;
   translations?: Record<string, CvTranslationVariant>;
-  onLanguageChange?: (lang: string) => void;
+  onLanguageChange?: (lang: SupportedLanguage) => void;
   onOpenTranslateModal?: () => void;
   isLanguageOutdated?: boolean;
   outdatedSectionsCount?: number;

@@ -8,9 +8,11 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint src api --max-warnings 111",
     "test": "vitest run",
     "test:watch": "vitest",
     "check:compliance": "node scripts/audit-codebase.mjs",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run check:compliance",
     "cap:sync": "npm run build && npx cap sync android",
     "cap:open": "npx cap open android"
   },
@@ -63,13 +65,18 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.5.2",
+    "@eslint/js": "^9.39.5",
     "@types/node": "^22.13.4",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.13.0",
     "tsx": "^4.23.15",
     "typescript": "^5.7.3",
+    "typescript-eslint": "^8.71.2",
     "vite": "^6.2.0",
     "vitest": "^5.0.2"
   }

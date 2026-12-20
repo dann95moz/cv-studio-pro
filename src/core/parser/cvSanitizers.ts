@@ -190,11 +190,11 @@ export function sanitizeLegalMetadata<T extends Partial<CVData>>(data: T): T {
   let workPermit = data.workPermit ? cleanHumanText(data.workPermit) : undefined;
   let nationality = data.nationality ? cleanHumanText(data.nationality) : undefined;
   let availability = data.availability ? cleanHumanText(data.availability) : undefined;
-  let placeOfOrigin = data.placeOfOrigin ? cleanPlaceOfOrigin(data.placeOfOrigin) : undefined;
-  let civilStatus = data.civilStatus ? cleanHumanText(data.civilStatus) : undefined;
-  let dateOfBirth = data.dateOfBirth ? cleanHumanText(data.dateOfBirth) : undefined;
-  let drivingLicense = data.drivingLicense ? cleanHumanText(data.drivingLicense) : undefined;
-  let references = data.references ? cleanHumanText(data.references) : undefined;
+  const placeOfOrigin = data.placeOfOrigin ? cleanPlaceOfOrigin(data.placeOfOrigin) : undefined;
+  const civilStatus = data.civilStatus ? cleanHumanText(data.civilStatus) : undefined;
+  const dateOfBirth = data.dateOfBirth ? cleanHumanText(data.dateOfBirth) : undefined;
+  const drivingLicense = data.drivingLicense ? cleanHumanText(data.drivingLicense) : undefined;
+  const references = data.references ? cleanHumanText(data.references) : undefined;
 
   // 1. Check for embedded availability in workPermit
   if (workPermit) {

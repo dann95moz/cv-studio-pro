@@ -23,6 +23,7 @@ import {
 } from '../../core/parser';
 import { downloadTextFile, buildTimestampedFileName } from '../../utils/fileUtils';
 import { CvTranslationVariant, ProfilePhotoConfig } from '../../types/cv';
+import { isSupportedLanguage, toSupportedLanguage } from '../../constants/languages';
 import { computeContentHash, detectOutdatedSections } from '../../core/ai/cv-translator';
 import {
   findCandidateContacts,
@@ -104,8 +105,8 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
     if (typeof snapshot.rules === 'string') validUpdates.rules = snapshot.rules;
     if (typeof snapshot.companyName === 'string') validUpdates.companyName = cleanHumanText(snapshot.companyName);
     if (typeof snapshot.targetRole === 'string') validUpdates.targetRole = cleanHumanText(snapshot.targetRole);
-    if (typeof snapshot.currentBaseLanguage === 'string') validUpdates.currentBaseLanguage = snapshot.currentBaseLanguage;
-    if (typeof snapshot.activeLanguage === 'string') validUpdates.activeLanguage = snapshot.activeLanguage;
+    if (isSupportedLanguage(snapshot.currentBaseLanguage)) validUpdates.currentBaseLanguage = snapshot.currentBaseLanguage;
+    if (isSupportedLanguage(snapshot.activeLanguage)) validUpdates.activeLanguage = snapshot.activeLanguage;
     if (snapshot.activeVersionId !== undefined) validUpdates.activeVersionId = snapshot.activeVersionId;
     if (Array.isArray(snapshot.savedVersions)) {
       validUpdates.savedVersions = snapshot.savedVersions.map((v) => ({
@@ -205,7 +206,7 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
     if (isEditingVariant && translations[activeLanguage]) {
       const currentVariantText = translations[activeLanguage].cvMarkdown;
       const nextVariantText = typeof val === 'function' ? val(currentVariantText) : val;
-      const parsedData = parseMarkdownToCvData(nextVariantText, activeLanguage as any);
+      const parsedData = parseMarkdownToCvData(nextVariantText, activeLanguage);
       const hasParsedContent = Boolean(
         parsedData && (parsedData.name || parsedData.summary || parsedData.experience?.length || parsedData.skillGroups?.length)
       );
@@ -291,7 +292,7 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
     if (isEditingVariant && translations[activeLanguage]) {
       const updatedVariant: CvTranslationVariant = {
         ...translations[activeLanguage],
-        cvData: data ? { ...data, language: activeLanguage as any } : undefined,
+        cvData: data ? { ...data, language: activeLanguage } : undefined,
         updatedAt: new Date().toISOString(),
       };
       set({
@@ -299,13 +300,13 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
           ...translations,
           [activeLanguage]: updatedVariant,
         },
-        activeCvData: data ? { ...data, language: activeLanguage as any } : null,
+        activeCvData: data ? { ...data, language: activeLanguage } : null,
       });
       return;
     }
 
     const baseData = data
-      ? { ...data, language: (data.language || currentBaseLanguage || 'es') as any }
+      ? { ...data, language: data.language || currentBaseLanguage }
       : null;
     set({ activeCvData: baseData });
   },
@@ -337,11 +338,11 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
     set({ targetRole });
   },
 
-  setCurrentBaseLanguage: (currentBaseLanguage: string) => {
+  setCurrentBaseLanguage: (currentBaseLanguage) => {
     set({ currentBaseLanguage });
   },
 
-  setActiveLanguage: (activeLanguage: string) => {
+  setActiveLanguage: (activeLanguage) => {
     const { currentBaseLanguage, cvMarkdown, translations, activeCvData, masterData, savedVersions } = get();
     const candidatePool = findCandidateContacts({
       activeCvData,
@@ -353,10 +354,10 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
 
     if (activeLanguage === currentBaseLanguage) {
       const healedBase = cvMarkdown && cvMarkdown.trim().length > 30
-        ? parseMarkdownToCvData(cvMarkdown, (currentBaseLanguage || 'es') as any)
+        ? parseMarkdownToCvData(cvMarkdown, currentBaseLanguage)
         : null;
       if (healedBase) {
-        healedBase.contacts = enrichContactList(healedBase.contacts, candidatePool, (currentBaseLanguage || 'es') as any);
+        healedBase.contacts = enrichContactList(healedBase.contacts, candidatePool, currentBaseLanguage);
       }
       set({ activeLanguage, activeCvData: healedBase });
       return;
@@ -364,10 +365,10 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
     const variant = translations[activeLanguage];
     if (variant) {
       const variantData = variant.cvData || (variant.cvMarkdown && variant.cvMarkdown.trim().length > 30
-        ? parseMarkdownToCvData(variant.cvMarkdown, activeLanguage as any)
+        ? parseMarkdownToCvData(variant.cvMarkdown, activeLanguage)
         : null);
       if (variantData) {
-        variantData.contacts = enrichContactList(variantData.contacts, candidatePool, activeLanguage as any);
+        variantData.contacts = enrichContactList(variantData.contacts, candidatePool, activeLanguage);
       }
       set({ activeLanguage, activeCvData: variantData });
       return;
@@ -386,6 +387,7 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
   saveTranslationVariant: (variant: CvTranslationVariant) => {
     const current = get().translations;
     const enrichedVariant = { ...variant };
+    const variantLanguage = toSupportedLanguage(variant.language, get().activeLanguage);
     let variantCvData = enrichedVariant.cvData;
 
     const candidatePool = findCandidateContacts({
@@ -399,7 +401,7 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
     if (variantCvData) {
       variantCvData = {
         ...variantCvData,
-        contacts: enrichContactList(variantCvData.contacts, candidatePool, variant.language as any),
+        contacts: enrichContactList(variantCvData.contacts, candidatePool, variantLanguage),
       };
       enrichedVariant.cvData = variantCvData;
     }
@@ -416,7 +418,7 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
         ...current,
         [variant.language]: enrichedVariant,
       },
-      activeLanguage: variant.language,
+      activeLanguage: variantLanguage,
       activeCvData: variantCvData || null,
     });
   },
@@ -428,7 +430,7 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
     const isDeletingActive = activeLanguage === language;
     const targetLang = isDeletingActive ? currentBaseLanguage : activeLanguage;
     const healedBase = isDeletingActive && cvMarkdown && cvMarkdown.trim().length > 30
-      ? parseMarkdownToCvData(cvMarkdown, (currentBaseLanguage || 'es') as any)
+      ? parseMarkdownToCvData(cvMarkdown, currentBaseLanguage)
       : null;
     set({
       translations: next,
@@ -544,7 +546,7 @@ export const createCvDataSlice: StateCreator<ResumeStore, [], [], CvDataSlice> =
         [field]: cleanVal,
         ...(field === 'photo' ? { photo: (value as ProfilePhotoConfig) || undefined } : {}),
       };
-      const serialized = serializeCvDataToMarkdown(updatedMaster, (updatedMaster.language || 'es') as any);
+      const serialized = serializeCvDataToMarkdown(updatedMaster, updatedMaster.language || 'es');
       if (serialized && serialized.trim().length > 20) {
         setMasterData(serialized);
       }

@@ -30,7 +30,7 @@ export function inferContactType(text: string, url?: string): ContactType {
 export function normalizeContactUrl(type: ContactType, val: string, existingUrl?: string): string | undefined {
   const rawU = existingUrl?.trim() || '';
   if (rawU) {
-    let u = cleanTrackingAndSearchUrl(rawU);
+    const u = cleanTrackingAndSearchUrl(rawU);
     if (type === 'email' && !u.startsWith('mailto:')) return `mailto:${u}`;
     if ((type === 'linkedin' || type === 'github' || type === 'globe') && !u.startsWith('http')) return `https://${u}`;
     return u;

@@ -1,5 +1,20 @@
 export type SupportedLanguage = 'es' | 'de' | 'fr' | 'it' | 'en';
 
+export const SUPPORTED_LANGUAGES: readonly SupportedLanguage[] = ['es', 'de', 'fr', 'it', 'en'];
+
+/** Type guard that narrows an unknown value to a supported language code. */
+export function isSupportedLanguage(value: unknown): value is SupportedLanguage {
+  return typeof value === 'string' && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
+}
+
+/** Returns the value when it is a supported language, otherwise the provided fallback. */
+export function toSupportedLanguage(
+  value: unknown,
+  fallback: SupportedLanguage = 'es'
+): SupportedLanguage {
+  return isSupportedLanguage(value) ? value : fallback;
+}
+
 export interface DetectedLanguage {
   code: SupportedLanguage;
   name: string;

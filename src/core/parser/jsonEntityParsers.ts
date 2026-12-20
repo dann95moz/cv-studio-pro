@@ -318,13 +318,13 @@ export function parseJsonProjects(rawProjects: unknown, fallbackCv?: CVData | nu
       const company = cleanHumanText(projObj.company || projObj.name || projObj.title || 'Project');
       const role = projObj.role ? cleanHumanText(projObj.role) : '';
 
-      let rawDemo = projObj.demoUrl || projObj.website || projObj.liveUrl || projObj.url || projObj.link;
+      const rawDemo = projObj.demoUrl || projObj.website || projObj.liveUrl || projObj.url || projObj.link;
       let demoUrl = rawDemo && typeof rawDemo === 'string' && rawDemo.trim() ? cleanTrackingAndSearchUrl(rawDemo.trim()) : undefined;
       if (demoUrl && !demoUrl.startsWith('http')) {
         demoUrl = `https://${demoUrl}`;
       }
 
-      let rawRepo = projObj.repoUrl || projObj.github || projObj.repository || projObj.codeUrl || projObj.sourceUrl;
+      const rawRepo = projObj.repoUrl || projObj.github || projObj.repository || projObj.codeUrl || projObj.sourceUrl;
       let repoUrl = rawRepo && typeof rawRepo === 'string' && rawRepo.trim() ? cleanTrackingAndSearchUrl(rawRepo.trim()) : undefined;
       if (repoUrl && !repoUrl.startsWith('http')) {
         repoUrl = `https://${repoUrl}`;

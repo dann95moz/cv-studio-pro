@@ -138,7 +138,7 @@ export const CvLiveEditProvider: React.FC<CvLiveEditProviderProps> = ({
     }
 
     const updated = updater(parsedCv);
-    const serialized = serializeCvDataToMarkdown(updated, effectiveActiveLang as any);
+    const serialized = serializeCvDataToMarkdown(updated, effectiveActiveLang);
     setActiveCvData(updated);
     setCvMarkdown(serialized);
   }, [parsedCv, setCvMarkdown, setActiveCvData]);

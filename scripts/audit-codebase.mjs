@@ -68,6 +68,16 @@ walkDir(srcDir, (filePath) => {
       reportError(filePath, lineNum, 'Untyped loadJson<any> detected. Use explicit TypeScript domain model.');
     }
 
+    // C2. Explicit any (`as any`, `: any`, `<any>`) - use unknown + type guards instead
+    if (
+      !isComment &&
+      !/\.test\.tsx?$/.test(filePath) &&
+      !lineText.includes('// audit-ignore') &&
+      /\bas\s+any\b|:\s*any\b|<any>/.test(lineText)
+    ) {
+      reportError(filePath, lineNum, 'Explicit `any` detected. Use a domain type, `unknown` with a type guard, or a helper like toSupportedLanguage().');
+    }
+
     // D. Arbitrary pixel border radius in component sx (e.g. borderRadius: '8px')
     if (filePath.includes(path.join('src', 'components')) && /borderRadius:\s*['"]\d+px['"]/.test(lineText)) {
       // Allow borderRadius in CV template sheets or miniatures if strictly required for scaled document

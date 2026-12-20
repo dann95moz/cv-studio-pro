@@ -7,6 +7,7 @@ import { createDesignSlice } from './slices/designSlice';
 import { createAiSlice } from './slices/aiSlice';
 import { createHistorySlice } from './slices/historySlice';
 import { secureStorage } from '../core/secureStorage';
+import { toSupportedLanguage } from '../constants/languages';
 import {
   StudioTab,
   ThemeId,
@@ -114,6 +115,16 @@ export const useResumeStore = create<ResumeStore>()(
     {
       name: 'cv_studio_store',
       storage: createJSONStorage(() => localStorage),
+      merge: (persistedState, currentState) => {
+        const persisted = (persistedState ?? {}) as Partial<ResumeStore>;
+        const base = toSupportedLanguage(persisted.currentBaseLanguage, currentState.currentBaseLanguage);
+        return {
+          ...currentState,
+          ...persisted,
+          currentBaseLanguage: base,
+          activeLanguage: toSupportedLanguage(persisted.activeLanguage, base),
+        };
+      },
       partialize: (state) => ({
         activeTab: state.activeTab,
         wizardStep: state.wizardStep,

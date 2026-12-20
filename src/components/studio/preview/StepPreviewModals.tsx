@@ -41,7 +41,7 @@ export interface StepPreviewModalsProps {
   diffInitialVersionBId?: string;
   isTranslateModalOpen: boolean;
   onCloseTranslateModal: () => void;
-  currentBaseLanguage: string;
+  currentBaseLanguage: SupportedLanguage;
   translations: Record<string, CvTranslationVariant>;
   providerSettings: AIProviderSettings;
   activeModelName: string;

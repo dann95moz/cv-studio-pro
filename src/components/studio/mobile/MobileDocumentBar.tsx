@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import type { SupportedLanguage } from '../../../constants/languages';
 import {
   Box,
   Button,
@@ -29,10 +30,10 @@ import { hapticsService } from '../../../core/haptics';
 export interface MobileDocumentBarProps {
   previewDocType: 'cv' | 'cover-letter';
   onPreviewDocTypeChange: (docType: 'cv' | 'cover-letter') => void;
-  activeLanguage: string;
-  baseLanguage: string;
+  activeLanguage: SupportedLanguage;
+  baseLanguage: SupportedLanguage;
   translations?: Record<string, CvTranslationVariant>;
-  onLanguageChange: (lang: string) => void;
+  onLanguageChange: (lang: SupportedLanguage) => void;
   onOpenTranslateModal?: () => void;
   isLanguageOutdated?: boolean;
 }

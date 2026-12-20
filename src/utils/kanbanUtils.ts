@@ -91,7 +91,7 @@ export const isDefaultColumnId = (id?: string): id is DefaultStageId => {
  */
 export const getLocalizedColumnTitle = (
   column?: KanbanColumn | { id: string; title?: string } | null,
-  t?: TFunction<any, any>
+  t?: TFunction
 ): string => {
   if (!column) return '';
 

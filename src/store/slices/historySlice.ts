@@ -1,6 +1,7 @@
 import { StateCreator } from 'zustand';
 import { ResumeStore, HistorySlice } from '../types';
 import { GeneratedCvVersion, ApplicationItem, KanbanColumn, DEFAULT_KANBAN_COLUMNS, CvTranslationVariant } from '../../types/cv';
+import { toSupportedLanguage } from '../../constants/languages';
 import {
   extractCandidateName,
   extractTargetCompany,
@@ -185,14 +186,14 @@ export const createHistorySlice: StateCreator<ResumeStore, [], [], HistorySlice>
   handleLoadVersion: (id: string) => {
     const found = get().savedVersions.find((v) => v.id === id);
     if (found) {
-      const baseLang = found.baseLanguage || 'es';
-      const activeLang = found.activeLanguage || baseLang;
+      const baseLang = toSupportedLanguage(found.baseLanguage);
+      const activeLang = toSupportedLanguage(found.activeLanguage, baseLang);
       let loadedActiveCvData = found.cvData || null;
 
       if (activeLang !== baseLang && found.translations?.[activeLang]) {
         const variant = found.translations[activeLang];
         loadedActiveCvData = variant.cvData || (variant.cvMarkdown && variant.cvMarkdown.trim().length > 30
-          ? parseMarkdownToCvData(variant.cvMarkdown, activeLang as any)
+          ? parseMarkdownToCvData(variant.cvMarkdown, activeLang)
           : loadedActiveCvData);
       }
 

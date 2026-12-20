@@ -17,9 +17,9 @@ import { SupportedLanguage, LANGUAGE_DEFINITIONS } from '../../constants/languag
 
 export interface UsePreviewTranslationProps {
   cvMarkdown: string;
-  activeLanguage: string;
-  setActiveLanguage: (lang: string) => void;
-  currentBaseLanguage: string;
+  activeLanguage: SupportedLanguage;
+  setActiveLanguage: (lang: SupportedLanguage) => void;
+  currentBaseLanguage: SupportedLanguage;
   translations: Record<string, CvTranslationVariant>;
   saveTranslationVariant: (variant: CvTranslationVariant) => void;
   providerSettings: AIProviderSettings;

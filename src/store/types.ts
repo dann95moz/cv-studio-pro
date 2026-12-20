@@ -16,6 +16,7 @@ import {
   CvTranslationVariant,
   CVData,
 } from '../types';
+import type { SupportedLanguage } from '../constants/languages';
 
 export interface GlobalNotification {
   open: boolean;
@@ -67,12 +68,12 @@ export interface CvDataSlice {
   setRules: (val: string | ((prev: string) => string)) => void;
   setCompanyName: (val: string) => void;
   setTargetRole: (val: string) => void;
-  currentBaseLanguage: string;
-  activeLanguage: string;
+  currentBaseLanguage: SupportedLanguage;
+  activeLanguage: SupportedLanguage;
   activeVersionId: string | null;
   translations: Record<string, CvTranslationVariant>;
-  setCurrentBaseLanguage: (lang: string) => void;
-  setActiveLanguage: (lang: string) => void;
+  setCurrentBaseLanguage: (lang: SupportedLanguage) => void;
+  setActiveLanguage: (lang: SupportedLanguage) => void;
   setActiveVersionId: (id: string | null) => void;
   setTranslations: (translations: Record<string, CvTranslationVariant>) => void;
   saveTranslationVariant: (variant: CvTranslationVariant) => void;
