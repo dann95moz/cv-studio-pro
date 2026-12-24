@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Box,
+  ButtonBase,
   Typography,
   IconButton,
   Tooltip,
@@ -43,6 +44,7 @@ export const TemplatesPanel: React.FC<TemplatesPanelProps> = ({
           <IconButton
             size="small"
             onClick={onClose}
+            aria-label={t('common:actions.close', 'Close')}
             sx={{ color: 'text.secondary', '&:hover': { color: 'text.primary' } }}
           >
             <CloseRoundedIcon />
@@ -88,6 +90,7 @@ export const TemplatesPanel: React.FC<TemplatesPanelProps> = ({
           <Tooltip title={`${t('preview:panels.design.primaryColor', 'Accent Color')} (${customColor})`}>
             <Box
               component="label"
+              className="color-swatch-label"
               sx={{
                 width: 28,
                 height: 28,
@@ -110,6 +113,7 @@ export const TemplatesPanel: React.FC<TemplatesPanelProps> = ({
             >
               <input
                 type="color"
+                aria-label={t('preview:panels.design.primaryColor', 'Accent Color')}
                 value={customColor}
                 onChange={(e) => {
                   onCustomColorChange(e.target.value);
@@ -126,7 +130,9 @@ export const TemplatesPanel: React.FC<TemplatesPanelProps> = ({
             const isSelected = palette === p.id;
             return (
               <Tooltip key={p.id} title={`${p.name} — ${p.description}`}>
-                <Box
+                <ButtonBase
+                  aria-label={p.name}
+                  aria-pressed={isSelected}
                   onClick={() => {
                     onSelectPalette(p.id);
                     onCustomColorChange(p.primaryColor);

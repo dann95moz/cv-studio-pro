@@ -65,11 +65,6 @@ export const DesignFormattingPanel: React.FC<DesignFormattingPanelProps> = ({
   sidebarWidth,
   onSidebarWidthChange,
   initialTab = 'templates',
-  parsedCv,
-  hiddenDetails,
-  onToggleHiddenDetail,
-  hiddenSections,
-  onToggleHiddenSection,
   onClose,
 }) => {
 
@@ -96,13 +91,25 @@ export const DesignFormattingPanel: React.FC<DesignFormattingPanelProps> = ({
   });
 
   return (
-    <Box sx={{ p: 2.5, pb: 'calc(env(safe-area-inset-bottom, 0px) + 36px)', boxSizing: 'border-box' }}>
-      {/* Header */}
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
+    <Box sx={{ px: 2.5, pb: 'calc(env(safe-area-inset-bottom, 0px) + 36px)', boxSizing: 'border-box' }}>
+      {/* Sticky Header so close button stays accessible while scrolling */}
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          py: 2,
+          mb: 1,
+          position: 'sticky',
+          top: 0,
+          zIndex: 5,
+          bgcolor: 'background.paper',
+        }}
+      >
         <Typography variant="h6" sx={{ fontWeight: 800, color: 'text.primary' }}>
           {t('preview:panels.design.title', 'Diseño y Plantillas')}
         </Typography>
-        <IconButton size="small" onClick={onClose}>
+        <IconButton size="small" onClick={onClose} aria-label={t('common:actions.close', 'Close')}>
           <CloseRoundedIcon />
         </IconButton>
       </Box>
@@ -304,6 +311,7 @@ export const DesignFormattingPanel: React.FC<DesignFormattingPanelProps> = ({
               </Box>
               <Slider
                 size="small"
+                aria-label={t('preview:panels.design.photoSize', 'Display Size in Template')}
                 value={photo.size || 108}
                 min={80}
                 max={144}
@@ -440,6 +448,7 @@ export const DesignFormattingPanel: React.FC<DesignFormattingPanelProps> = ({
           </Typography>
           <Box sx={{ px: 1, display: 'flex', alignItems: 'center', gap: 2 }}>
             <Slider
+              aria-label={t('preview:resizer.columnLabel', 'Column Width')}
               value={sidebarWidth ?? TWO_COLUMN_CONFIGS[currentTheme]?.defaultWidth ?? 34}
               min={TWO_COLUMN_CONFIGS[currentTheme]?.minWidth ?? 24}
               max={TWO_COLUMN_CONFIGS[currentTheme]?.maxWidth ?? 46}

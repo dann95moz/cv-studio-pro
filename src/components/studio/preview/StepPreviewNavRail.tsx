@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography, useTheme, alpha } from '@mui/material';
+import { Box, ButtonBase, Typography, useTheme, alpha } from '@mui/material';
 import FormatPaintRoundedIcon from '@mui/icons-material/FormatPaintRounded';
 import DifferenceRoundedIcon from '@mui/icons-material/DifferenceRounded';
 import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded';
@@ -16,11 +16,15 @@ export const StepPreviewNavRail: React.FC<StepPreviewNavRailProps> = ({
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
 
+  const designActive = activeSidePanel === 'design' || activeSidePanel === 'templates';
+
   return (
     <Box
+      component="nav"
+      aria-label={t('preview:toolbar.toolsMenuTitle', 'Document Tools')}
       className="no-print preview-side-rail"
       sx={{
-        width: { xs: '100%', md: 72 },
+        width: { xs: '100%', md: 76 },
         height: { xs: 'auto', md: '100%' },
         borderRight: { xs: 'none', md: `1px solid ${theme.palette.divider}` },
         borderTop: { xs: `1px solid ${theme.palette.divider}`, md: 'none' },
@@ -38,34 +42,35 @@ export const StepPreviewNavRail: React.FC<StepPreviewNavRailProps> = ({
       }}
     >
       {/* Design & Templates Rail Button */}
-      <Box
+      <ButtonBase
+        data-rail-panel="design"
+        aria-pressed={designActive}
         onClick={() => onToggleSidePanel('design')}
         sx={{
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          cursor: 'pointer',
+          borderRadius: 2,
           flex: { xs: 1, md: 'none' },
           width: { xs: 'auto', md: '100%' },
+          py: 0.5,
           px: 0.25,
           gap: 0.25,
-          color: (activeSidePanel === 'design' || activeSidePanel === 'templates') ? 'primary.main' : 'text.secondary',
+          color: designActive ? 'primary.main' : 'text.secondary',
           transition: 'all 0.15s ease',
-          '&:hover': { color: 'text.primary' }
+          '&:hover': { color: 'text.primary' },
         }}
       >
         <Box
           sx={{
             width: { xs: 36, md: 44 },
             height: { xs: 36, md: 44 },
-            borderRadius: { xs: '10px', md: '14px' },
+            borderRadius: { xs: 1.5, md: 2 },
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            bgcolor: (activeSidePanel === 'design' || activeSidePanel === 'templates')
-              ? alpha(theme.palette.primary.main, isDark ? 0.2 : 0.1)
-              : 'transparent',
-            color: (activeSidePanel === 'design' || activeSidePanel === 'templates') ? 'primary.main' : 'inherit',
+            bgcolor: designActive ? alpha(theme.palette.primary.main, isDark ? 0.2 : 0.1) : 'transparent',
+            color: designActive ? 'primary.main' : 'inherit',
             transition: 'all 0.15s ease',
           }}
         >
@@ -74,8 +79,8 @@ export const StepPreviewNavRail: React.FC<StepPreviewNavRailProps> = ({
         <Typography
           variant="caption"
           sx={{
-            fontSize: { xs: '0.65rem', md: '0.68rem' },
-            fontWeight: (activeSidePanel === 'design' || activeSidePanel === 'templates') ? 700 : 500,
+            fontSize: '0.72rem',
+            fontWeight: designActive ? 700 : 500,
             textAlign: 'center',
             lineHeight: 1.15,
             px: 0.25,
@@ -83,24 +88,26 @@ export const StepPreviewNavRail: React.FC<StepPreviewNavRailProps> = ({
         >
           {t('preview:navRail.design', 'Diseño')}
         </Typography>
-      </Box>
-
+      </ButtonBase>
 
       {/* LinkedIn Tailoring Rail Button */}
-      <Box
+      <ButtonBase
+        data-rail-panel="linkedin"
+        aria-pressed={activeSidePanel === 'linkedin'}
         onClick={() => onToggleSidePanel('linkedin')}
         sx={{
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          cursor: 'pointer',
+          borderRadius: 2,
           flex: { xs: 1, md: 'none' },
           width: { xs: 'auto', md: '100%' },
+          py: 0.5,
           px: 0.25,
           gap: 0.25,
           color: activeSidePanel === 'linkedin' ? 'primary.main' : 'text.secondary',
           transition: 'all 0.15s ease',
-          '&:hover': { color: 'text.primary' }
+          '&:hover': { color: 'text.primary' },
         }}
       >
         <Box
@@ -126,7 +133,7 @@ export const StepPreviewNavRail: React.FC<StepPreviewNavRailProps> = ({
         <Typography
           variant="caption"
           sx={{
-            fontSize: { xs: '0.65rem', md: '0.68rem' },
+            fontSize: '0.72rem',
             fontWeight: activeSidePanel === 'linkedin' ? 700 : 500,
             textAlign: 'center',
             lineHeight: 1.15,
@@ -135,30 +142,33 @@ export const StepPreviewNavRail: React.FC<StepPreviewNavRailProps> = ({
         >
           {t('preview:navRail.linkedin', 'LinkedIn')}
         </Typography>
-      </Box>
+      </ButtonBase>
 
       {/* Compare Versions Diff Rail Button */}
-      <Box
+      <ButtonBase
+        data-rail-panel="compare"
+        aria-pressed={activeSidePanel === 'compare'}
         onClick={() => onToggleSidePanel('compare')}
         sx={{
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          cursor: 'pointer',
+          borderRadius: 2,
           flex: { xs: 1, md: 'none' },
           width: { xs: 'auto', md: '100%' },
+          py: 0.5,
           px: 0.25,
           gap: 0.25,
           color: activeSidePanel === 'compare' ? 'secondary.main' : 'text.secondary',
           transition: 'all 0.15s ease',
-          '&:hover': { color: 'text.primary' }
+          '&:hover': { color: 'text.primary' },
         }}
       >
         <Box
           sx={{
             width: { xs: 36, md: 44 },
             height: { xs: 36, md: 44 },
-            borderRadius: { xs: '10px', md: '14px' },
+            borderRadius: { xs: 1.5, md: 2 },
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -174,7 +184,7 @@ export const StepPreviewNavRail: React.FC<StepPreviewNavRailProps> = ({
         <Typography
           variant="caption"
           sx={{
-            fontSize: { xs: '0.65rem', md: '0.68rem' },
+            fontSize: '0.72rem',
             fontWeight: activeSidePanel === 'compare' ? 700 : 500,
             textAlign: 'center',
             lineHeight: 1.15,
@@ -183,18 +193,21 @@ export const StepPreviewNavRail: React.FC<StepPreviewNavRailProps> = ({
         >
           {t('preview:navRail.compare', 'Compare')}
         </Typography>
-      </Box>
+      </ButtonBase>
 
       {/* Visibility Settings Rail Button */}
-      <Box
+      <ButtonBase
+        data-rail-panel="visibility"
+        aria-pressed={activeSidePanel === 'visibility'}
         onClick={() => onToggleSidePanel('visibility')}
         sx={{
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          cursor: 'pointer',
+          borderRadius: 2,
           flex: { xs: 1, md: 'none' },
           width: { xs: 'auto', md: '100%' },
+          py: 0.5,
           px: 0.25,
           gap: 0.25,
           color: activeSidePanel === 'visibility' ? 'primary.main' : 'text.secondary',
@@ -206,7 +219,7 @@ export const StepPreviewNavRail: React.FC<StepPreviewNavRailProps> = ({
           sx={{
             width: { xs: 36, md: 44 },
             height: { xs: 36, md: 44 },
-            borderRadius: { xs: '10px', md: '14px' },
+            borderRadius: { xs: 1.5, md: 2 },
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -222,7 +235,7 @@ export const StepPreviewNavRail: React.FC<StepPreviewNavRailProps> = ({
         <Typography
           variant="caption"
           sx={{
-            fontSize: { xs: '0.65rem', md: '0.68rem' },
+            fontSize: '0.72rem',
             fontWeight: activeSidePanel === 'visibility' ? 700 : 500,
             textAlign: 'center',
             lineHeight: 1.15,
@@ -231,7 +244,7 @@ export const StepPreviewNavRail: React.FC<StepPreviewNavRailProps> = ({
         >
           {t('preview:navRail.visibility', 'Visibilidad')}
         </Typography>
-      </Box>
+      </ButtonBase>
     </Box>
   );
 };

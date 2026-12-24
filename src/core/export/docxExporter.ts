@@ -36,7 +36,6 @@ function inlineMarkdownToHtml(text: string): string {
 export function generateWordDocumentBlob(data: CVData): Blob {
   const primaryColor = '#0f172a';
   const accentColor = '#0284c7';
-  const dividerColor = '#cbd5e1';
 
   let bodyContent = '';
 

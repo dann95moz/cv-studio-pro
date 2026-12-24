@@ -4,7 +4,7 @@ import { extractCandidateName, extractTargetRole, cleanHumanText } from './metad
 import { parseJsonToCvData } from './jsonToCvData';
 import { parseContactsLine, isLikelyContactLine } from './contactParser';
 import { parseExperienceBlocks } from './experienceParser';
-import { parseLegalMetadata, parseAllLegalMetadata, LegalMetadataResult } from './legalMetadataParser';
+import { parseAllLegalMetadata, LegalMetadataResult } from './legalMetadataParser';
 import { inferDocumentLanguage, normalizeSkillCategory } from './skillNormalizer';
 import {
   cleanCvData,

@@ -149,17 +149,20 @@ export async function generateLinkedInProfile(
 export function generateDeterministicLinkedInProfile(
   cvData: CVData,
   targetRole: string,
-  companyName: string
+  _companyName: string
 ): LinkedInProfileResult {
-  const role = targetRole || cvData.title || 'Senior Software Engineer';
-  const skills = cvData.skillGroups?.flatMap(g => g.skills).slice(0, 5).join(' • ') || 'TypeScript • React • Node.js • Architecture';
+  const role = targetRole || cvData.title || 'Professional';
+  const rawSkills = cvData.skillGroups?.flatMap((g) => g.skills).filter(Boolean).slice(0, 5) ?? [];
+  const skills = rawSkills.join(' • ');
   const exp = cvData.experience?.[0];
-  const bullet = exp?.bullets?.[0]?.replace(/^\*/, '').trim() || 'Engineered high-throughput web applications with 99.99% uptime';
-  const primaryCompany = exp?.company || 'leading tech companies';
+  const bullet = exp?.bullets?.[0]?.replace(/^\*/, '').trim() || '';
+  const primaryCompany = exp?.company?.trim() || '';
 
-  const h1Text = `${role} | ${skills} | High-Scale Web Architecture`;
-  const h2Text = `${role} | Helping engineering teams ship fast, reliable, and accessible products | Ex-${primaryCompany}`;
-  const h3Text = `Staff & Lead ${role} | Systems Architecture • Distributed Scale • Team Multiplier | ${skills}`;
+  const h1Text = skills ? `${role} | ${skills}` : role;
+  const h2Text = primaryCompany
+    ? `${role} | Delivering measurable impact | ${primaryCompany}`
+    : `${role} | Delivering measurable impact & reliable execution`;
+  const h3Text = skills ? `${role} | Strategy & Execution • ${skills}` : `${role} | Strategy & Execution`;
 
   const headlines: LinkedInHeadline[] = [
     {
@@ -185,9 +188,18 @@ export function generateDeterministicLinkedInProfile(
     },
   ];
 
-  const hook = `I am a ${role} focused on engineering scalable, performant, and resilient user interfaces that solve complex business bottlenecks.`;
-  const coreStory = `Throughout my career at ${primaryCompany}, I have led high-leverage technical projects. Notably, I ${bullet.toLowerCase()}. I combine deep technical craft with product empathy to turn ambitious product roadmaps into reality.`;
-  const skillsAndContact = `Core Technical Expertise:\n• Languages & Frameworks: ${skills}\n• Architecture: Distributed Systems, Performance Optimization, Clean Code\n\nAlways open to connecting with fellow engineers, tech leaders, and teams building impactful software.`;
+  const hook =
+    cvData.summary?.trim() ||
+    `${role} focused on delivering measurable results and solving complex organizational challenges.`;
+  const coreStory =
+    primaryCompany && bullet
+      ? `At ${primaryCompany}, a key highlight includes: ${bullet}`
+      : primaryCompany
+      ? `Experienced professional with background at ${primaryCompany}. Add key achievements in Step 1 to enrich this draft.`
+      : 'Add your experience and quantified achievements in your profile to automatically personalize this summary.';
+  const skillsAndContact = skills
+    ? `Core Competencies:\n• ${skills}\n\nOpen to connecting with teams and leaders seeking a ${role}.`
+    : `Open to connecting with teams and leaders seeking a ${role}.`;
 
   const fullAboutText = `${hook}\n\n${coreStory}\n\n${skillsAndContact}`;
 

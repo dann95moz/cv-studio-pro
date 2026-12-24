@@ -7,7 +7,6 @@ import {
   IconButton,
   Chip,
   Tooltip,
-  ButtonGroup,
   Dialog,
   DialogTitle,
   DialogContent,
@@ -22,15 +21,10 @@ import {
   alpha,
 } from '@mui/material';
 import { StepFooterStatus } from '../atoms/StepFooterStatus';
-import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
-import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded';
 import PictureAsPdfRoundedIcon from '@mui/icons-material/PictureAsPdfRounded';
 import FileDownloadRoundedIcon from '@mui/icons-material/FileDownloadRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import EditNoteRoundedIcon from '@mui/icons-material/EditNoteRounded';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import InfoRoundedIcon from '@mui/icons-material/InfoRounded';
-import ShieldRoundedIcon from '@mui/icons-material/ShieldRounded';
 import FormatListBulletedRoundedIcon from '@mui/icons-material/FormatListBulletedRounded';
 import DescriptionRoundedIcon from '@mui/icons-material/DescriptionRounded';
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
@@ -45,7 +39,6 @@ import { ProfileCompletenessBar } from './profile/ProfileCompletenessBar';
 import { MasterDataChoiceView } from './profile/MasterDataChoiceView';
 import { platformService } from '../../core/platform';
 import { backButtonRegistry } from '../../core/backButtonRegistry';
-import { hapticsService } from '../../core/haptics';
 import { GuidedProfileForm } from './GuidedProfileForm';
 
 export type { StepMasterDataProps };
@@ -72,8 +65,6 @@ export const StepMasterData: React.FC<StepMasterDataProps> = ({
     handleSelectMode,
     handleResetToChoice,
     flushGuidedRef,
-    flushManualRef,
-    manualText,
     handleManualTextChange,
     handleManualBlur,
     hasData,

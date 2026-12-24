@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState, useCallback } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCvLiveEdit } from './CvLiveEditContext';
 import { markdownToHtml, htmlToMarkdown } from '../../../utils/textFormatting';
@@ -56,7 +56,6 @@ export const EditableText: React.FC<EditableTextProps> = ({
   const isEditingEnabled = Boolean(liveEdit?.isLiveEditing);
   const elementRef = useRef<HTMLElement>(null);
   const isFocusedRef = useRef(false);
-  const lastRangeRef = useRef<Range | null>(null);
 
   const [aiPopoverAnchor, setAiPopoverAnchor] = useState<HTMLElement | null>(null);
   const [auditPopoverAnchor, setAuditPopoverAnchor] = useState<HTMLElement | null>(null);

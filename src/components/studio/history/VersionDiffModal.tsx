@@ -53,7 +53,9 @@ export const VersionDiffModal: React.FC<VersionDiffModalProps> = ({
 }) => {
   const { t, i18n } = useTranslation(['history', 'preview', 'common']);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+  const isShortLandscape = useMediaQuery('(max-height: 520px)');
+  const isMobile = isSmallScreen || isShortLandscape;
   const isDark = theme.palette.mode === 'dark';
 
   const {
@@ -161,6 +163,7 @@ export const VersionDiffModal: React.FC<VersionDiffModalProps> = ({
             height: isMobile ? '100%' : '92vh',
             display: 'flex',
             flexDirection: 'column',
+            overflowY: isShortLandscape ? 'auto' : 'hidden',
           },
         },
       }}

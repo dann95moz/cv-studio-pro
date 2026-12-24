@@ -8,10 +8,6 @@ import {
   Chip,
   Button,
   IconButton,
-  Menu,
-  MenuItem,
-  ListItemIcon,
-  ListItemText,
   Divider,
   Tooltip,
   CircularProgress,
@@ -23,18 +19,12 @@ import CalendarTodayRoundedIcon from '@mui/icons-material/CalendarTodayRounded';
 import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
 import PictureAsPdfRoundedIcon from '@mui/icons-material/PictureAsPdfRounded';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
-import ArchiveRoundedIcon from '@mui/icons-material/ArchiveRounded';
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
-import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
 import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded';
 import MonetizationOnRoundedIcon from '@mui/icons-material/MonetizationOnRounded';
 import NotesRoundedIcon from '@mui/icons-material/NotesRounded';
 import DescriptionRoundedIcon from '@mui/icons-material/DescriptionRounded';
-import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import LanguageRoundedIcon from '@mui/icons-material/LanguageRounded';
-import TranslateRoundedIcon from '@mui/icons-material/TranslateRounded';
-import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
 import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
 import { useTranslation } from 'react-i18next';
@@ -92,13 +82,6 @@ export const ApplicationGridCard: React.FC<ApplicationGridCardProps> = React.mem
 
   const handleCloseStatusMenu = () => {
     setStatusMenuAnchor(null);
-  };
-
-  const handleSelectStage = (targetColId: string) => {
-    handleCloseStatusMenu();
-    if (targetColId !== application.columnId) {
-      onMoveToStage(application.id, targetColId);
-    }
   };
 
   const handleOpenMoreMenu = (e: React.MouseEvent<HTMLElement>) => {

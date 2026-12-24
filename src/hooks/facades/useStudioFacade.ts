@@ -1,7 +1,6 @@
 import { useMemo, useCallback } from 'react';
 import { useResumeStore, useDerivedFlags, useAuditReport, useGapInfo } from '../../store';
 import { StudioTab, WizardStep } from '../../types';
-import { AIProviderSettings } from '../../types/cv';
 import { platformService } from '../../core/platform';
 
 /**

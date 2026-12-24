@@ -73,6 +73,14 @@ const lazyLocaleBackend: BackendModule = {
  * Resolves once the detected language (and the English fallback) are ready.
  * Await it before first render to avoid a flash of untranslated/English content.
  */
+function syncDocumentLang(lng?: string): void {
+  if (typeof document !== 'undefined' && lng) {
+    document.documentElement.lang = lng.split('-')[0];
+  }
+}
+
+i18n.on('languageChanged', syncDocumentLang);
+
 export const i18nReady: Promise<unknown> = i18n
   .use(lazyLocaleBackend)
   .use(LanguageDetector)
@@ -95,6 +103,9 @@ export const i18nReady: Promise<unknown> = i18n
     react: {
       useSuspense: false,
     },
+  })
+  .then(() => {
+    syncDocumentLang(i18n.resolvedLanguage || i18n.language);
   })
   .catch((err: unknown) => {
     // Never block the app on a locale load failure: English fallback keeps the UI usable.

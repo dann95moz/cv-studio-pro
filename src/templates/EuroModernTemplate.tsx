@@ -1,11 +1,11 @@
 import React from 'react';
 import { CVTemplateProps } from './types';
-import { safeMarkdown, safeMarkdownInline, getCleanContactLabel, resolveContactDisplay } from '../utils/sanitize';
+import { safeMarkdown, safeMarkdownInline, resolveContactDisplay } from '../utils/sanitize';
 import { EditableText } from '../components/studio/preview/EditableText';
 import { useCvLiveEdit } from '../components/studio/preview/CvLiveEditContext';
 import { Icon } from '../components/Icons';
 
-export const EuroModernTemplate: React.FC<CVTemplateProps> = ({ slots, theme, data, photo }) => {
+export const EuroModernTemplate: React.FC<CVTemplateProps> = ({ slots, theme, photo }) => {
   const liveEdit = useCvLiveEdit();
   const { header, summary, skills, experience, education, languages, projects, genericSections } = slots;
 

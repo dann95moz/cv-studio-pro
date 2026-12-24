@@ -8,7 +8,7 @@ import { APP_LINKS } from '../../constants/links';
  * Supports flexible pipe headers (### Role | Company | Dates | Location), demo/repo links extraction,
  * and multi-line bullet lists.
  */
-export function parseExperienceBlocks(content: string, contacts: ContactItem[] = []): ExperienceItem[] {
+export function parseExperienceBlocks(content: string, _contacts: ContactItem[] = []): ExperienceItem[] {
   const blocks = content.split(/(?=^###\s+)/m).filter((b) => b.trim().length > 0);
   const items: ExperienceItem[] = [];
 

@@ -6,7 +6,6 @@ import {
   Typography,
   Chip,
   Button,
-  Tooltip,
   useTheme,
   alpha
 } from '@mui/material';
@@ -23,7 +22,6 @@ import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRou
 import { useTranslation } from 'react-i18next';
 import { CustomSection } from '../../../types/cv';
 import { getPresetIcon } from './CustomSectionPanel';
-import { RADIUS_TOKENS } from '../../../theme/dimensions';
 import { MobileSectionBar } from './MobileSectionBar';
 
 export type ProfileSectionKey =

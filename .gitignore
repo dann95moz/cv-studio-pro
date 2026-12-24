@@ -31,3 +31,5 @@ Thumbs.db
 *.traineddata
 .idea/
 *.iml
+playwright-report/
+test-results/

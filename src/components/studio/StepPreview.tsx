@@ -42,19 +42,21 @@ export const StepPreview: React.FC<StepPreviewProps> = () => {
 
   const effectiveCanvasScale = isMobile ? dynamicCanvasScale : facade.canvas.canvasScale;
 
+  const { isAuditGapOpen, setIsAuditGapOpen } = facade.modals;
+
   // Register audit drawer in Android/mobile back button stack
   useEffect(() => {
-    if (facade.modals.isAuditGapOpen) {
+    if (isAuditGapOpen) {
       return backButtonRegistry.register({
         id: 'preview-audit-drawer',
         priority: 60,
         handler: () => {
-          facade.modals.setIsAuditGapOpen(false);
+          setIsAuditGapOpen(false);
           return true;
         },
       });
     }
-  }, [facade.modals.isAuditGapOpen, facade.modals.setIsAuditGapOpen]);
+  }, [isAuditGapOpen, setIsAuditGapOpen]);
 
   return (
     <div

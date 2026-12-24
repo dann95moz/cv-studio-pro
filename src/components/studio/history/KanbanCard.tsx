@@ -8,20 +8,11 @@ import {
   Chip,
   Button,
   IconButton,
-  Menu,
   MenuItem,
-  ListItemIcon,
-  ListItemText,
-  Divider,
   Tooltip,
   CircularProgress,
   Select,
   FormControl,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogContentText,
-  DialogActions,
   useTheme,
   alpha,
 } from '@mui/material';
@@ -30,25 +21,18 @@ import CalendarTodayRoundedIcon from '@mui/icons-material/CalendarTodayRounded';
 import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
 import PictureAsPdfRoundedIcon from '@mui/icons-material/PictureAsPdfRounded';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
-import ArchiveRoundedIcon from '@mui/icons-material/ArchiveRounded';
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import DragIndicatorRoundedIcon from '@mui/icons-material/DragIndicatorRounded';
 import LayersRoundedIcon from '@mui/icons-material/LayersRounded';
 import MonetizationOnRoundedIcon from '@mui/icons-material/MonetizationOnRounded';
 import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded';
 import NotesRoundedIcon from '@mui/icons-material/NotesRounded';
-import DriveFileMoveRoundedIcon from '@mui/icons-material/DriveFileMoveRounded';
 import LanguageRoundedIcon from '@mui/icons-material/LanguageRounded';
-import TranslateRoundedIcon from '@mui/icons-material/TranslateRounded';
-import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
-import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
 import DescriptionRoundedIcon from '@mui/icons-material/DescriptionRounded';
-import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useTranslation } from 'react-i18next';
-import { KanbanCardProps, GeneratedCvVersion } from '../../../types';
+import { KanbanCardProps } from '../../../types';
 import { getPaletteConfig } from '../../../constants/palettes';
 import { formatLocalizedDate } from '../../../utils/dateUtils';
 import { MatchScoreBadge } from '../../atoms';
@@ -77,7 +61,6 @@ export const KanbanCard: React.FC<KanbanCardProps> = ({
   const [menuAnchor, setMenuAnchor] = useState<null | HTMLElement>(null);
   const [langMenuAnchor, setLangMenuAnchor] = useState<null | HTMLElement>(null);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [isMoveDialogOpen, setIsMoveDialogOpen] = useState(false);
 
   // Language Variant resolution
   const baseLang = attachedVersion?.baseLanguage || 'es';

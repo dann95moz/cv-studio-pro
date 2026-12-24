@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { computeParsedCv } from './selectors';
-import { CvTranslationVariant, CVData } from '../types/cv';
+import { CvTranslationVariant } from '../types/cv';
 
 describe('computeParsedCv', () => {
   it('guarantees contact details are preserved in English variant when English contacts are missing but French variant has them', () => {

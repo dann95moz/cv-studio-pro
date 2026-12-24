@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Drawer,
   Box,
@@ -70,17 +70,21 @@ export const MobileToolsBottomSheet: React.FC<MobileToolsBottomSheetProps> = ({
   onDownloadPlainText,
   onCopyPlainText,
   onDownloadMarkdown,
-  onSaveVersion,
-  onReTailor,
   onOpenAdaptModal,
   isExportingPdf = false,
-  isSavingVersion = false,
 }) => {
   const { t } = useTranslation(['preview', 'common']);
   const theme = useTheme();
+  const paperRef = useRef<HTMLDivElement | null>(null);
 
   const [activeView, setActiveView] = useState<'tools' | 'export'>('tools');
   const [copiedAts, setCopiedAts] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (open && paperRef.current) {
+      paperRef.current.scrollTop = 0;
+    }
+  }, [open, activeView]);
 
   const handleClose = () => {
     setActiveView('tools');
@@ -162,14 +166,17 @@ export const MobileToolsBottomSheet: React.FC<MobileToolsBottomSheetProps> = ({
       sx={{ display: { xs: 'block', md: 'none' } }}
       slotProps={{
         paper: {
+          ref: paperRef,
           sx: {
             display: { xs: 'flex', md: 'none' },
             flexDirection: 'column',
+            maxHeight: '90dvh',
+            overflowY: 'auto',
             borderTopLeftRadius: RADIUS_TOKENS.xl,
             borderTopRightRadius: RADIUS_TOKENS.xl,
             bgcolor: 'background.paper',
             backgroundImage: 'none',
-            pt: 1,
+            pt: 0,
             pb: 'max(calc(env(safe-area-inset-bottom, 0px) + 16px), 24px)',
             px: 1.5,
             boxShadow: theme.shadows[16],
@@ -177,29 +184,43 @@ export const MobileToolsBottomSheet: React.FC<MobileToolsBottomSheetProps> = ({
         },
       }}
     >
-      {/* Drag Handle Pill */}
-      <Box
-        sx={{
-          width: 36,
-          height: 4,
-          borderRadius: RADIUS_TOKENS.full,
-          bgcolor: 'divider',
-          mx: 'auto',
-          mb: 1.5,
-          mt: 0.5,
-        }}
-      />
-
       {activeView === 'tools' ? (
         <>
-          {/* Header */}
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1, px: 1 }}>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800, fontSize: '1.05rem', color: 'text.primary' }}>
-              {t('preview:toolbar.toolsMenuTitle', 'Herramientas del Documento')}
-            </Typography>
-            <IconButton size="small" onClick={handleClose} sx={{ color: 'text.secondary' }}>
-              <CloseRoundedIcon fontSize="small" />
-            </IconButton>
+          {/* Sticky Header + Drag Pill */}
+          <Box
+            sx={{
+              position: 'sticky',
+              top: 0,
+              zIndex: 5,
+              bgcolor: 'background.paper',
+              pt: 1,
+              pb: 1,
+              mb: 0.5,
+            }}
+          >
+            <Box
+              sx={{
+                width: 36,
+                height: 4,
+                borderRadius: RADIUS_TOKENS.full,
+                bgcolor: 'divider',
+                mx: 'auto',
+                mb: 1,
+              }}
+            />
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 1 }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 800, fontSize: '1.05rem', color: 'text.primary' }}>
+                {t('preview:toolbar.toolsMenuTitle', 'Document Tools')}
+              </Typography>
+              <IconButton
+                size="small"
+                onClick={handleClose}
+                aria-label={t('common:actions.close', 'Close')}
+                sx={{ color: 'text.secondary' }}
+              >
+                <CloseRoundedIcon fontSize="small" />
+              </IconButton>
+            </Box>
           </Box>
 
           <List disablePadding sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
@@ -278,22 +299,49 @@ export const MobileToolsBottomSheet: React.FC<MobileToolsBottomSheetProps> = ({
         </>
       ) : (
         <>
-          {/* Export Formats Sub-View */}
-          <Box sx={{ display: 'flex', alignItems: 'center', mb: 1, px: 0.5 }}>
-            <IconButton
-              size="small"
-              onClick={() => setActiveView('tools')}
-              sx={{ mr: 1, color: 'text.secondary' }}
-              aria-label={t('common:actions.back', 'Volver')}
-            >
-              <ArrowBackRoundedIcon fontSize="small" />
-            </IconButton>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800, fontSize: '1.05rem', color: 'text.primary', flexGrow: 1 }}>
-              {t('preview:toolbar.downloadFormats', 'Formatos de Exportación')}
-            </Typography>
-            <IconButton size="small" onClick={handleClose} sx={{ color: 'text.secondary' }}>
-              <CloseRoundedIcon fontSize="small" />
-            </IconButton>
+          {/* Sticky Export Formats Sub-View Header */}
+          <Box
+            sx={{
+              position: 'sticky',
+              top: 0,
+              zIndex: 5,
+              bgcolor: 'background.paper',
+              pt: 1,
+              pb: 1,
+              mb: 0.5,
+            }}
+          >
+            <Box
+              sx={{
+                width: 36,
+                height: 4,
+                borderRadius: RADIUS_TOKENS.full,
+                bgcolor: 'divider',
+                mx: 'auto',
+                mb: 1,
+              }}
+            />
+            <Box sx={{ display: 'flex', alignItems: 'center', px: 0.5 }}>
+              <IconButton
+                size="small"
+                onClick={() => setActiveView('tools')}
+                sx={{ mr: 1, color: 'text.secondary' }}
+                aria-label={t('common:actions.back', 'Back')}
+              >
+                <ArrowBackRoundedIcon fontSize="small" />
+              </IconButton>
+              <Typography variant="subtitle1" sx={{ fontWeight: 800, fontSize: '1.05rem', color: 'text.primary', flexGrow: 1 }}>
+                {t('preview:toolbar.downloadFormats', 'Export Formats')}
+              </Typography>
+              <IconButton
+                size="small"
+                onClick={handleClose}
+                aria-label={t('common:actions.close', 'Close')}
+                sx={{ color: 'text.secondary' }}
+              >
+                <CloseRoundedIcon fontSize="small" />
+              </IconButton>
+            </Box>
           </Box>
 
           <List disablePadding sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>

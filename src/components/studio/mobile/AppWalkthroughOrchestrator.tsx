@@ -2,8 +2,6 @@ import React, { useEffect } from 'react';
 import { MobileOnboardingWalkthrough } from './MobileOnboardingWalkthrough';
 import { useFileUploader } from '../../../hooks/useFileUploader';
 import { backButtonRegistry } from '../../../core/backButtonRegistry';
-import { useTranslation } from 'react-i18next';
-import { DEMO_MASTER_DATA, DEMO_TARGET_JOB } from '../../../constants/templates';
 
 export interface AppWalkthroughOrchestratorProps {
   isOpen: boolean;
@@ -20,7 +18,6 @@ export const AppWalkthroughOrchestrator: React.FC<AppWalkthroughOrchestratorProp
   onLoadDemo,
   onImportMasterData,
 }) => {
-  const { t } = useTranslation(['profile']);
 
   const { fileInputRef, openFileDialog } = useFileUploader({
     onFileLoaded: (content) => {

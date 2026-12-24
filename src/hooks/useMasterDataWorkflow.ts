@@ -77,12 +77,11 @@ export const useMasterDataWorkflow = ({
       flushGuidedRef.current?.();
     }
     setEditMode(newMode);
-  }, [editMode, flushManual, manualText, onChange]);
-
+  }, [editMode, flushManual, manualText, onChange, setEditMode]);
 
   const handleSelectMode = useCallback((mode: 'freeText' | 'guided') => {
     setEditMode(mode);
-  }, []);
+  }, [setEditMode]);
 
   const handleResetToChoice = useCallback(() => {
     if (editMode === 'freeText') {

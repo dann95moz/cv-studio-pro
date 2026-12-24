@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Typography, Tooltip, useTheme, alpha } from '@mui/material';
+import { Box, Typography, useTheme, alpha } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { getLocalizedAuditRecommendation } from '../../utils/auditUtils';
 
@@ -168,8 +168,7 @@ export const HexagonRadarChart: React.FC<HexagonRadarChartProps> = ({
       <svg
         viewBox={`-${svgPadding} -${svgPadding} ${size + svgPadding * 2} ${size + svgPadding * 2}`}
         width="100%"
-        height="auto"
-        style={{ display: 'block', maxWidth: '100%', overflow: 'visible' }}
+        style={{ display: 'block', width: '100%', height: 'auto', maxWidth: '100%', overflow: 'visible' }}
       >
         {/* Concentric Grid Polygons */}
         {gridPolygons.map((pts, idx) => (

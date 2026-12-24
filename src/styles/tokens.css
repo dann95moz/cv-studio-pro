@@ -253,4 +253,17 @@ textarea,
   touch-action: manipulation;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[tabindex="0"]:focus-visible,
+.color-swatch-label:focus-within {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+
 

@@ -248,7 +248,7 @@ export const PhotoCropperModal: React.FC<PhotoCropperModalProps> = ({
             {t('preview:panels.design.photoCropDesc', 'Drag to pan and use the slider to center your face')}
           </Typography>
         </Box>
-        <IconButton size="small" onClick={onClose}>
+        <IconButton size="small" onClick={onClose} aria-label={t('common:actions.close', 'Close')}>
           <CloseRoundedIcon />
         </IconButton>
       </DialogTitle>

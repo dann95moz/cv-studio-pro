@@ -22,8 +22,6 @@ export const StepPreviewToolbar: React.FC<StepPreviewToolbarProps> = React.memo(
   onSelectWizardStep,
   previewDocType = 'cv',
   onPreviewDocTypeChange,
-  activeTemplateName,
-  onOpenTemplates,
   onSaveVersion,
   savedSuccess = false,
   isSavingVersion = false,
@@ -35,8 +33,6 @@ export const StepPreviewToolbar: React.FC<StepPreviewToolbarProps> = React.memo(
   onDownloadDocx,
   onCopyPlainText,
   isExportingPdf = false,
-  pageFormat = 'a4',
-  onPageFormatChange,
   isOverflowing = false,
   onAutoFit,
   onTrackApplication,
@@ -70,22 +66,31 @@ export const StepPreviewToolbar: React.FC<StepPreviewToolbarProps> = React.memo(
       className="no-print preview-top-toolbar"
       sx={{
         py: 1,
-        px: { xs: 1.5, sm: 2.5 },
+        px: { xs: 1.5, sm: 2 },
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         flexWrap: 'nowrap',
-        overflowX: 'auto',
-        scrollbarWidth: 'none',
-        '&::-webkit-scrollbar': { display: 'none' },
-        gap: 1.5,
+        overflow: 'hidden',
+        gap: 1,
         borderBottom: `1px solid ${theme.palette.divider}`,
         bgcolor: 'background.paper',
         zIndex: 20,
       }}
     >
-      {/* Left: Wizard Breadcrumb Dropdown, Version Dropdown & Document Switcher */}
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0 }}>
+      {/* Left: Scrollable navigation, version & micro-actions so Export/Save stay pinned on right */}
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 0.75,
+          flex: '1 1 auto',
+          minWidth: 0,
+          overflowX: 'auto',
+          scrollbarWidth: 'thin',
+          py: 0.25,
+        }}
+      >
         <PreviewBreadcrumbNav
           onSelectWizardStep={onSelectWizardStep}
           previewDocType={previewDocType}

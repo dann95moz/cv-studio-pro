@@ -35,7 +35,6 @@ export function formatRelativeTimeDifference(diffMs: number): string {
 }
 
 export const useDeviceSync = () => {
-  const storeState = useResumeStore();
   const restoreFullSnapshot = useResumeStore((s) => s.restoreFullSnapshot);
   const showNotification = useResumeStore((s) => s.showNotification);
 

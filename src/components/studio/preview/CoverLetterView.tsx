@@ -39,7 +39,6 @@ export const CoverLetterView: React.FC<CoverLetterViewProps> = ({
   cvData,
   companyName,
   targetRole,
-  themeId,
   paletteId,
   customColor,
   fontFamily,

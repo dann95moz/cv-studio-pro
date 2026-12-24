@@ -24,12 +24,14 @@ export const AppSyncOrchestrator: React.FC<AppSyncOrchestratorProps> = ({
   syncModalInitialTab,
   onScanCamera,
 }) => {
+  const { handlePullSnapshot, pendingSnapshot, conflictComparison, handleCancelConflict } = sync;
+
   // Listen for hash-based sync parameters on mount & hashchange (e.g. #sync?id=...#key=...)
   useEffect(() => {
     const handleCheckSync = async () => {
       const hash = window.location.hash;
       if (hash.startsWith('#sync')) {
-        await sync.handlePullSnapshot(hash);
+        await handlePullSnapshot(hash);
         // Clear hash so it doesn't re-trigger on subsequent refreshes
         window.history.replaceState(null, '', window.location.pathname);
       }
@@ -38,7 +40,7 @@ export const AppSyncOrchestrator: React.FC<AppSyncOrchestratorProps> = ({
     handleCheckSync();
     window.addEventListener('hashchange', handleCheckSync);
     return () => window.removeEventListener('hashchange', handleCheckSync);
-  }, [sync.handlePullSnapshot]);
+  }, [handlePullSnapshot]);
 
   // Register open modals in the Back Button Stack
   useEffect(() => {
@@ -55,17 +57,17 @@ export const AppSyncOrchestrator: React.FC<AppSyncOrchestratorProps> = ({
   }, [isSyncModalOpen, onCloseSyncModal]);
 
   useEffect(() => {
-    if (sync.pendingSnapshot && sync.conflictComparison) {
+    if (pendingSnapshot && conflictComparison) {
       return backButtonRegistry.register({
         id: 'snapshot-conflict-modal',
         priority: 110,
         handler: () => {
-          sync.handleCancelConflict();
+          handleCancelConflict();
           return true;
         },
       });
     }
-  }, [sync.pendingSnapshot, sync.conflictComparison, sync.handleCancelConflict]);
+  }, [pendingSnapshot, conflictComparison, handleCancelConflict]);
 
   return (
     <>

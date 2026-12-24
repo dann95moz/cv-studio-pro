@@ -37,7 +37,6 @@ export function usePreviewModals({
   setCompanyName,
   targetRole,
   setTargetRole,
-  targetJob,
   setTargetJob,
   applications,
   handleAddApplication,

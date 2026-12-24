@@ -18,7 +18,6 @@ export interface DraggableSectionBlockProps {
 export const DraggableSectionBlock: React.FC<DraggableSectionBlockProps> = ({
   sectionId,
   column,
-  index,
   isLiveEditing,
   onReorder,
   children,

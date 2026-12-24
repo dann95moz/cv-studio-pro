@@ -52,7 +52,6 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({
   isSelected = false,
   onToggleSelect,
   isLinkedToActiveApp = false,
-  activeAppName,
 }) => {
   const { t, i18n } = useTranslation(['history', 'common', 'gap', 'audit', 'preview', 'target']);
   const theme = useTheme();

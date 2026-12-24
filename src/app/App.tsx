@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Box } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Capacitor } from '@capacitor/core';
@@ -11,7 +11,6 @@ import { AppWalkthroughOrchestrator } from '../components/studio/mobile/AppWalkt
 import { useStudioFacade } from '../hooks/facades/useStudioFacade';
 import { useAppBackNavigation } from '../hooks/useAppBackNavigation';
 import { useDeviceSync } from '../hooks/useDeviceSync';
-import { useForegroundResume } from '../hooks/useForegroundResume';
 import { qrScannerService } from '../core/qrScannerService';
 import { hapticsService } from '../core/haptics';
 import { platformService } from '../core/platform';

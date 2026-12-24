@@ -10,7 +10,6 @@ import {
   alpha,
   Tooltip,
 } from '@mui/material';
-import SpeedRoundedIcon from '@mui/icons-material/SpeedRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded';
 import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';

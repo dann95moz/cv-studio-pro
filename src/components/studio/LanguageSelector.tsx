@@ -23,11 +23,9 @@ export interface LanguageSelectorProps {
 
 export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   variant = 'navbar',
-  showLabel = false,
 }) => {
   const { i18n, t } = useTranslation('common');
   const theme = useTheme();
-  const isDark = theme.palette.mode === 'dark';
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);

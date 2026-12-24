@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography, Tooltip, useTheme, alpha } from '@mui/material';
+import { Box, ButtonBase, Typography, Tooltip, useTheme, alpha } from '@mui/material';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import { TemplateThumbnailMiniatureProps } from '../../types';
 import { getPaletteConfig } from '../../constants/palettes';
@@ -30,9 +30,12 @@ export const TemplateThumbnailMiniature: React.FC<TemplateThumbnailMiniatureProp
 
   return (
     <Tooltip title={tooltipContent} arrow placement="top">
-      <Box
+      <ButtonBase
         onClick={onClick}
+        aria-pressed={isSelected}
+        aria-label={name}
         sx={{
+          width: '100%',
           cursor: 'pointer',
           display: 'flex',
           flexDirection: 'column',
@@ -40,6 +43,7 @@ export const TemplateThumbnailMiniature: React.FC<TemplateThumbnailMiniatureProp
           gap: 0.75,
           p: 0.5,
           borderRadius: 2,
+          textAlign: 'center',
           transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
           '&:hover': {
             transform: 'translateY(-3px)',
@@ -48,6 +52,7 @@ export const TemplateThumbnailMiniature: React.FC<TemplateThumbnailMiniatureProp
       >
         {/* Miniature Sheet Canvas Card */}
         <Box
+          aria-hidden="true"
           sx={{
             width: '100%',
             aspectRatio: '1 / 1.414',
@@ -147,7 +152,7 @@ export const TemplateThumbnailMiniature: React.FC<TemplateThumbnailMiniatureProp
             <Typography
               variant="caption"
               sx={{
-                fontSize: '0.64rem',
+                fontSize: '0.72rem',
                 fontWeight: 700,
                 letterSpacing: '0.02em',
                 color: isSelected ? 'primary.main' : 'text.secondary',
@@ -158,7 +163,7 @@ export const TemplateThumbnailMiniature: React.FC<TemplateThumbnailMiniatureProp
             </Typography>
           </Box>
         </Box>
-      </Box>
+      </ButtonBase>
     </Tooltip>
   );
 };

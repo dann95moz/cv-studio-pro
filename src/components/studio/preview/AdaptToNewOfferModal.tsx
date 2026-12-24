@@ -19,7 +19,6 @@ import {
 } from '@mui/material';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
-import ContentPasteRoundedIcon from '@mui/icons-material/ContentPasteRounded';
 import AssignmentTurnedInRoundedIcon from '@mui/icons-material/AssignmentTurnedInRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import ErrorOutlineRoundedIcon from '@mui/icons-material/ErrorOutlineRounded';
@@ -193,7 +192,13 @@ export const AdaptToNewOfferModal: React.FC<AdaptToNewOfferModalProps> = ({
           </Box>
         </Box>
 
-        <IconButton size="small" onClick={onClose} disabled={isGenerating} sx={{ color: 'text.secondary' }}>
+        <IconButton
+          size="small"
+          onClick={onClose}
+          disabled={isGenerating}
+          aria-label={t('common:actions.close', 'Close')}
+          sx={{ color: 'text.secondary' }}
+        >
           <CloseRoundedIcon fontSize="small" />
         </IconButton>
       </DialogTitle>

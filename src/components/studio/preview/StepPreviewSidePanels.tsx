@@ -123,6 +123,17 @@ export const StepPreviewSidePanels: React.FC<StepPreviewSidePanelsProps> = ({
     }
   }, [activeSidePanel, onCloseSidePanel]);
 
+  const handleCloseWithFocusRestore = () => {
+    const railKey = activeSidePanel === 'templates' ? 'design' : activeSidePanel;
+    onCloseSidePanel();
+    if (!isMobile && railKey && typeof document !== 'undefined') {
+      queueMicrotask(() => {
+        const trigger = document.querySelector<HTMLElement>(`[data-rail-panel="${railKey}"]`);
+        trigger?.focus();
+      });
+    }
+  };
+
   const panelContent = activeSidePanel && (
     <React.Suspense fallback={<StudioSkeleton variant="drawer" />}>
       {(activeSidePanel === 'design' || activeSidePanel === 'templates') && (
@@ -155,7 +166,7 @@ export const StepPreviewSidePanels: React.FC<StepPreviewSidePanelsProps> = ({
           hiddenSections={hiddenSections}
           onToggleHiddenSection={onToggleHiddenSection}
           initialTab={activeSidePanel === 'templates' ? 'templates' : 'formatting'}
-          onClose={onCloseSidePanel}
+          onClose={handleCloseWithFocusRestore}
         />
       )}
 
@@ -166,7 +177,7 @@ export const StepPreviewSidePanels: React.FC<StepPreviewSidePanelsProps> = ({
           targetRole={targetRole}
           targetJob={targetJob}
           providerSettings={providerSettings}
-          onClose={onCloseSidePanel}
+          onClose={handleCloseWithFocusRestore}
         />
       )}
 
@@ -180,6 +191,10 @@ export const StepPreviewSidePanels: React.FC<StepPreviewSidePanelsProps> = ({
               p: 2.5,
               pb: 1.5,
               borderBottom: `1px solid ${muiTheme.palette.divider}`,
+              position: 'sticky',
+              top: 0,
+              zIndex: 5,
+              bgcolor: 'background.paper',
             }}
           >
             <Typography variant="h6" sx={{ fontWeight: 800, color: 'text.primary' }}>
@@ -187,7 +202,7 @@ export const StepPreviewSidePanels: React.FC<StepPreviewSidePanelsProps> = ({
             </Typography>
             <IconButton
               size="small"
-              onClick={onCloseSidePanel}
+              onClick={handleCloseWithFocusRestore}
               aria-label={t('common:actions.close', 'Cerrar')}
             >
               <CloseRoundedIcon />

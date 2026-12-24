@@ -3,20 +3,9 @@ import {
   MULTILINGUAL_KEYWORDS_REGEX
 } from '../parser/metadataExtractor';
 import { extractJobKeywords } from '../matching/quickMatcher';
-import { CVData, CVSection } from '../../types/cv';
-import { SupportedLanguage, LANGUAGE_DEFINITIONS } from '../../constants/languages';
-import { serializeCvDataToMarkdown, parseMarkdownToCvData, extractCandidateName } from '../parser';
-import {
-  inferDocumentLanguage,
-  normalizeSkillCategory,
-  cleanCvData,
-  cleanSummary,
-  cleanBulletText,
-  cleanSkillItem,
-  cleanSkillCategory,
-  cleanEducationItem,
-  cleanLanguageItem
-} from '../parser/markdownToCvData';
+import { CVData } from '../../types/cv';
+import { SupportedLanguage } from '../../constants/languages';
+import { serializeCvDataToMarkdown, parseMarkdownToCvData } from '../parser';
 
 export interface ExtractedCvAndGap {
   cvMarkdown: string;

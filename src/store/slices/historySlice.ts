@@ -1,6 +1,6 @@
 import { StateCreator } from 'zustand';
 import { ResumeStore, HistorySlice } from '../types';
-import { GeneratedCvVersion, ApplicationItem, KanbanColumn, DEFAULT_KANBAN_COLUMNS, CvTranslationVariant } from '../../types/cv';
+import { GeneratedCvVersion, ApplicationItem, KanbanColumn, DEFAULT_KANBAN_COLUMNS } from '../../types/cv';
 import { toSupportedLanguage } from '../../constants/languages';
 import {
   extractCandidateName,

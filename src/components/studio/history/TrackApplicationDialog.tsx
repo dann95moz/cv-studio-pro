@@ -27,11 +27,8 @@ import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
 import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import ExpandLessRoundedIcon from '@mui/icons-material/ExpandLessRounded';
 import CalendarTodayRoundedIcon from '@mui/icons-material/CalendarTodayRounded';
-import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
-import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
 import DescriptionRoundedIcon from '@mui/icons-material/DescriptionRounded';
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
-import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
 import { useTranslation } from 'react-i18next';
 import { TrackApplicationDialogProps, GeneratedCvVersion } from '../../../types';
 import { getLocalizedColumnTitle } from '../../../utils/kanbanUtils';
@@ -207,7 +204,7 @@ export const TrackApplicationDialog: React.FC<TrackApplicationDialogProps> = ({
             </Typography>
           </Box>
         </Box>
-        <IconButton size="small" onClick={onClose} sx={{ color: 'text.secondary' }}>
+        <IconButton size="small" onClick={onClose} aria-label={t('common:actions.close', 'Close')} sx={{ color: 'text.secondary' }}>
           <CloseRoundedIcon fontSize="small" />
         </IconButton>
       </DialogTitle>

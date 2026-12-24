@@ -5,7 +5,6 @@ import {
   Menu,
   MenuItem,
   ListItemIcon,
-  ListItemText,
   Typography,
   Chip,
   IconButton,
